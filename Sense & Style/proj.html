@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sense&Style</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Outfit", sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+    }
+
+        :root {
+            --primary: #0f0f0f;
+            --accent: #ff6b6b;
+            --accent-light: #ff8787;
+            --secondary: #4ecdc4;
+            --bg-light: #fafafa;
+            --bg-white: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --border: #dfe6e9;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-lg: rgba(0, 0, 0, 0.12);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-warm: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #root {
+            min-height: 100vh;
+        }
+
+        .hero {
+      height: 100vh;
+      width: 100%;
+      background: 
+      url("background.png.jpeg"); 
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: rgb(14, 72, 105);
+      padding: 20px;
+    }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -400px;
+            right: -400px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            bottom: -300px;
+            left: -300px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, -50px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+
+        .hero-content {
+      max-width: 600px;
+    }
+
+        .hero-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #667eea;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-back {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 24px;
+            padding: 60px;
+            box-shadow: 0 10px 60px var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 20px;
+            padding: 80px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .upload-area.drag-over {
+            border-color: var(--accent);
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .upload-text {
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .upload-hint {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .preview-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .preview-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px var(--shadow-lg);
+            position: relative;
+        }
+
+        .preview-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .preview-info {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+        }
+
+        .gender-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gender-btn {
+            padding: 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gender-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .gender-btn.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .gender-icon {
+            font-size: 2rem;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 24px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.3);
+            margin-top: 40px;
+        }
+
+        .analyze-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 100px 40px;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .loading-subtext {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 60px var(--shadow);
+        }
+
+        .results-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skin-tone-badge {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .result-card:nth-child(1) { animation-delay: 0.1s; }
+        .result-card:nth-child(2) { animation-delay: 0.2s; }
+        .result-card:nth-child(3) { animation-delay: 0.3s; }
+        .result-card:nth-child(4) { animation-delay: 0.4s; }
+        .result-card:nth-child(5) { animation-delay: 0.5s; }
+        .result-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: transform 0.3s ease;
+            border: 3px solid white;
+            outline: 1px solid var(--border);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .color-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .color-category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .outfit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .outfit-item {
+            background: var(--bg-light);
+            padding: 24px;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .outfit-item:hover {
+            background: white;
+            box-shadow: 0 8px 24px var(--shadow);
+            transform: translateX(8px);
+        }
+
+        .outfit-occasion {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .outfit-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .outfit-piece {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .piece-label {
+            font-weight: 600;
+            color: var(--accent);
+            min-width: 80px;
+        }
+
+        .piece-description {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+        }
+
+        .accessory-tag {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .accessory-tag:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-4px);
+        }
+
+        .shopping-section {
+            background: white;
+            padding: 60px;
+            border-radius: 24px;
+            box-shadow: 0 10px 60px var(--shadow);
+            margin-top: 60px;
+        }
+
+        .shopping-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .shopping-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .shopping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .shop-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .shop-header {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .shop-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .shop-tagline {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .shop-products {
+            padding: 30px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .shop-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .download-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .download-btn {
+            background: var(--gradient-warm);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(245, 87, 108, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(245, 87, 108, 0.4);
+        }
+
+        .explanation-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            margin-top: 30px;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .explanation-text {
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 1024px) {
+            .preview-section {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shopping-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .upload-section {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gender-options {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                padding: 16px 20px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .color-palette {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+        }
+
+        .mb-4 { margin-bottom: 16px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mt-4 { margin-top: 16px; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function App() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [uploadedImage, setUploadedImage] = useState(null);
+            const [formData, setFormData] = useState({
+                gender: '',
+                bodySize: '',
+                bodyShape: ''
+            });
+            const [results, setResults] = useState(null);
+            const [isAnalyzing, setIsAnalyzing] = useState(false);
+            const [skinTone, setSkinTone] = useState(null);
+
+            useEffect(() => {
+                if (window.location.hash === "#upload") {
+                    setCurrentPage("upload");
+                }
+            }, []);
+            const handleStartClick = () => {
+                window.location.href="auth.html";
+            };
+
+            const handleBackHome = () => {
+                setCurrentPage('home');
+                setUploadedImage(null);
+                setFormData({ gender: '', bodySize: '', bodyShape: '' });
+                setResults(null);
+                setSkinTone(null);
+            };
+
+            return (
+                <div>
+                    {currentPage === 'home' && <HomePage onStart={handleStartClick} />}
+                    {currentPage === 'upload' && (
+                        <UploadPage 
+                            onBack={handleBackHome}
+                            uploadedImage={uploadedImage}
+                            setUploadedImage={setUploadedImage}
+                            formData={formData}
+                            setFormData={setFormData}
+                            setCurrentPage={setCurrentPage}
+                            setResults={setResults}
+                            setIsAnalyzing={setIsAnalyzing}
+                            isAnalyzing={isAnalyzing}
+                            setSkinTone={setSkinTone}
+                            skinTone={skinTone}
+                        />
+                    )}
+                    {currentPage === 'results' && (
+                        <ResultsPage 
+                            onBack={handleBackHome}
+                            results={results}
+                            skinTone={skinTone}
+                            formData={formData}
+                        />
+                    )}
+                </div>
+            );
+        }
+
+        function HomePage({ onStart }) {
+            return (
+                <div className="hero">
+                    <div className="hero-content">
+                        <h1 className="hero-title">Sense&Style</h1>
+                        <p className="hero-subtitle">
+                            <div>Sense it,Style it!</div>
+                            Your Personalized wadrobe.Discover your perfect style 
+                            Tailored to your unique features, body type, and personal preferences.
+                        </p>
+                        <button className="hero-btn" onClick={onStart}>
+                            Explore Now →
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Upload Page Component
+        function UploadPage({ 
+            onBack, 
+            uploadedImage, 
+            setUploadedImage, 
+            formData, 
+            setFormData,
+            setCurrentPage,
+            setResults,
+            setIsAnalyzing,
+            isAnalyzing,
+            setSkinTone,
+            skinTone
+        }) {
+            const fileInputRef = useRef(null);
+            const [isDragging, setIsDragging] = useState(false);
+
+            const handleImageUpload = (file) => {
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        setUploadedImage(e.target.result);
+                        // Simulate skin tone detection
+                        setTimeout(() => {
+                            const tones = ['Fair', 'Light', 'Medium', 'Olive', 'Tan', 'Deep'];
+                            setSkinTone(tones[Math.floor(Math.random() * tones.length)]);
+                        }, 1000);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+
+            const handleDragOver = (e) => {
+                e.preventDefault();
+                setIsDragging(true);
+            };
+
+            const handleDragLeave = () => {
+                setIsDragging(false);
+            };
+
+            const handleDrop = (e) => {
+                e.preventDefault();
+                setIsDragging(false);
+                const file = e.dataTransfer.files[0];
+                handleImageUpload(file);
+            };
+
+            const handleFileChange = (e) => {
+                const file = e.target.files[0];
+                handleImageUpload(file);
+            };
+
+            const handleAnalyze = async () => {
+                setIsAnalyzing(true);
+                
+                // Simulate API call
+                setTimeout(() => {
+                    const mockResults = generateMockResults(formData.gender, skinTone);
+                    setResults(mockResults);
+                    setIsAnalyzing(false);
+                    setCurrentPage('results');
+                }, 3000);
+            };
+
+            const isFormValid = uploadedImage && formData.gender && formData.bodySize && formData.bodyShape && skinTone;
+
+            return (
+                <div>
+                    <nav className="nav">
+                        <div className="nav-content">
+                            <div className="logo">Sense&Style</div>
+                            <button className="nav-back" onClick={onBack}>← Back to Home</button>
+                        </div>
+                    </nav>
+
+                    <div className="container">
+                        {isAnalyzing ? (
+                            <div className="loading">
+                                <div className="spinner"></div>
+                                <div className="loading-text">Analyzing Your Style...</div>
+                                <div className="loading-subtext">
+                                    Our AI is crafting personalized recommendations just for you
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="upload-section">
+                                <h2 className="section-title">Upload Your Photo</h2>
+                                <p className="section-subtitle">
+                                    Upload a clear photo to get started with your personalized style analysis
+                                </p>
+
+                                <div 
+                                    className={`upload-area ${isDragging ? 'drag-over' : ''}`}
+                                    onClick={() => fileInputRef.current.click()}
+                                    onDragOver={handleDragOver}
+                                    onDragLeave={handleDragLeave}
+                                    onDrop={handleDrop}
+                                >
+                                    <div className="upload-icon">📸</div>
+                                    <div className="upload-text">Click to upload or drag and drop</div>
+                                    <div className="upload-hint">JPG, PNG, or WEBP (Max 5MB)</div>
+                                    <input 
+                                        ref={fileInputRef}
+                                        type="file" 
+                                        accept="image/*"
+                                        onChange={handleFileChange}
+                                        style={{ display: 'none' }}
+                                    />
+                                </div>
+
+                                {uploadedImage && (
+                                    <div className="preview-section">
+                                        <div className="preview-image">
+                                            <img src={uploadedImage} alt="Preview" />
+                                        </div>
+                                        <div className="preview-info">
+                                            <h3 style={{ fontFamily: 'Cormorant Garamond', fontSize: '2rem', marginBottom: '16px' }}>
+                                                {skinTone ? 'Skin Tone Detected!' : 'Analyzing...'}
+                                            </h3>
+                                            {skinTone && (
+                                                <div>
+                                                    <div className="skin-tone-badge">{skinTone} Skin Tone</div>
+                                                    <p style={{ marginTop: '20px', color: 'var(--text-light)', lineHeight: '1.8' }}>
+                                                        Great! We've detected your skin tone. Now complete the form below to get your personalized recommendations.
+                                                    </p>
+                                                </div>
+                                            )}
+                                            {!skinTone && (
+                                                <p style={{ color: 'var(--text-light)' }}>
+                                                    Processing your image to detect skin tone...
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="form-grid">
+                                    <div className="form-group">
+                                        <label className="form-label">Gender Preference</label>
+                                        <div className="gender-options">
+                                            {['Male', 'Female', 'Other'].map(gender => (
+                                                <button
+                                                    key={gender}
+                                                    className={`gender-btn ${formData.gender === gender ? 'active' : ''}`}
+                                                    onClick={() => setFormData({ ...formData, gender })}
+                                                >
+                                                    <span className="gender-icon">
+                                                        {gender === 'Male' ? '👔' : gender === 'Female' ? '👗' : '✨'}
+                                                    </span>
+                                                    {gender}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label className="form-label">Body Size</label>
+                                        <select 
+                                            className="form-select"
+                                            value={formData.bodySize}
+                                            onChange={(e) => setFormData({ ...formData, bodySize: e.target.value })}
+                                        >
+                                            <option value="">Select body size</option>
+                                            <option value="Petite">Petite</option>
+                                            <option value="Regular">Regular</option>
+                                            <option value="Tall">Tall</option>
+                                            <option value="Plus-size">Plus-size</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div className="form-group">
+                                    <label className="form-label">Body Shape</label>
+                                    <select 
+                                        className="form-select"
+                                        value={formData.bodyShape}
+                                        onChange={(e) => setFormData({ ...formData, bodyShape: e.target.value })}
+                                    >
+                                        <option value="">Select body shape</option>
+                                        <option value="Slim">Slim / Lean</option>
+                                        <option value="Athletic">Athletic / Muscular</option>
+                                        <option value="Curvy">Curvy / Hourglass</option>
+                                        <option value="Pear">Pear-shaped</option>
+                                        <option value="Apple">Apple-shaped</option>
+                                        <option value="Rectangle">Rectangle / Straight</option>
+                                        <option value="Triangle">Triangle / Inverted Triangle</option>
+                                    </select>
+                                </div>
+
+                                <button 
+                                    className="analyze-btn"
+                                    onClick={handleAnalyze}
+                                    disabled={!isFormValid}
+                                >
+                                    {isFormValid ? '✨ Analyze My Style' : '⏳ Complete All Fields'}
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // Results Page Component
+        function ResultsPage({ onBack, results, skinTone, formData }) {
+            const handleDownload = () => {
+                const dataStr = JSON.stringify(results, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'styleai-recommendations.json';
+                link.click();
+            };
+
+            return (
+                <div>
+                    <nav className="nav">
+                        <div className="nav-content">
+                            <div className="logo">Sense&Style</div>
+                            <button className="nav-back" onClick={onBack}>← Start Over</button>
+                        </div>
+                    </nav>
+
+                    <div className="container">
+                        <div className="results-header">
+                            <h1 className="results-title">Your Personal Style Guide</h1>
+                            <div className="skin-tone-badge">{skinTone} Skin Tone</div>
+                            <p style={{ fontSize: '1.1rem', color: 'var(--text-light)', marginTop: '20px' }}>
+                                {formData.gender} • {formData.bodySize} • {formData.bodyShape}
+                            </p>
+                        </div>
+
+                        <div className="results-grid">
+                            {/* Color Palette Card */}
+                            <div className="result-card">
+                                <div className="card-header">
+                                    <span className="card-icon">🎨</span>
+                                    <h3 className="card-title">Color Palette</h3>
+                                </div>
+                                
+                                <h4 style={{ fontWeight: 600, marginBottom: '16px', color: 'var(--accent)' }}>Primary Colors</h4>
+                                <div className="color-palette">
+                                    {results.colorPalette.primary.map((color, idx) => (
+                                        <div key={idx} className="color-item">
+                                            <div className="color-swatch" style={{ background: color.hex }}></div>
+                                            <div className="color-name">{color.name}</div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <h4 style={{ fontWeight: 600, margin: '24px 0 16px', color: 'var(--accent)' }}>Secondary Colors</h4>
+                                <div className="color-palette">
+                                    {results.colorPalette.secondary.map((color, idx) => (
+                                        <div key={idx} className="color-item">
+                                            <div className="color-swatch" style={{ background: color.hex }}></div>
+                                            <div className="color-name">{color.name}</div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <h4 style={{ fontWeight: 600, margin: '24px 0 16px', color: 'var(--accent)' }}>Accent Colors</h4>
+                                <div className="color-palette">
+                                    {results.colorPalette.accent.map((color, idx) => (
+                                        <div key={idx} className="color-item">
+                                            <div className="color-swatch" style={{ background: color.hex }}></div>
+                                            <div className="color-name">{color.name}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Outfit Recommendations Card */}
+                            <div className="result-card">
+                                <div className="card-header">
+                                    <span className="card-icon">👔</span>
+                                    <h3 className="card-title">Outfit Ideas</h3>
+                                </div>
+                                <div className="outfit-list">
+                                    {results.outfits.map((outfit, idx) => (
+                                        <div key={idx} className="outfit-item">
+                                            <span className="outfit-occasion">{outfit.occasion}</span>
+                                            <div className="outfit-details">
+                                                <div className="outfit-piece">
+                                                    <span className="piece-label">Top:</span>
+                                                    <span className="piece-description">{outfit.top}</span>
+                                                </div>
+                                                <div className="outfit-piece">
+                                                    <span className="piece-label">Bottom:</span>
+                                                    <span className="piece-description">{outfit.bottom}</span>
+                                                </div>
+                                                <div className="outfit-piece">
+                                                    <span className="piece-label">Shoes:</span>
+                                                    <span className="piece-description">{outfit.shoes}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Hairstyle Card */}
+                            <div className="result-card">
+                                <div className="card-header">
+                                    <span className="card-icon">💇</span>
+                                    <h3 className="card-title">Hairstyles</h3>
+                                </div>
+                                <div className="outfit-list">
+                                    {results.hairstyles.map((style, idx) => (
+                                        <div key={idx} className="outfit-item">
+                                            <h4 style={{ fontWeight: 600, marginBottom: '12px', color: 'var(--primary)' }}>
+                                                {style.name}
+                                            </h4>
+                                            <p style={{ marginBottom: '12px', lineHeight: '1.7' }}>
+                                                {style.description}
+                                            </p>
+                                            <p style={{ fontSize: '0.9rem', color: 'var(--text-light)', fontStyle: 'italic' }}>
+                                                💡 {style.maintenance}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Accessories Card */}
+                            <div className="result-card">
+                                <div className="card-header">
+                                    <span className="card-icon">💍</span>
+                                    <h3 className="card-title">Accessories</h3>
+                                </div>
+                                
+                                {Object.entries(results.accessories).map(([category, items]) => (
+                                    <div key={category} style={{ marginBottom: '24px' }}>
+                                        <h4 style={{ fontWeight: 600, marginBottom: '12px', color: 'var(--accent)', textTransform: 'capitalize' }}>
+                                            {category}
+                                        </h4>
+                                        <div className="accessories-grid">
+                                            {items.map((item, idx) => (
+                                                <div key={idx} className="accessory-tag">{item}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* AI Explanation */}
+                        <div className="explanation-box">
+                            <div className="explanation-title">🤖 Why These Recommendations?</div>
+                            <p className="explanation-text">{results.explanation}</p>
+                        </div>
+
+                        {/* Shopping Section */}
+                        <ShoppingSection />
+
+                    </div>
+                </div>
+            );
+        }
+
+        
+        function ShoppingSection() {
+            const retailers = [
+                {
+                    name: 'Amazon India',
+                    tagline: 'Everything you need',
+                    products: [
+                        { name: 'Formal Shirts', url: 'https://www.amazon.in/s?k=formal+shirts' },
+                        { name: 'Casual Pants', url: 'https://www.amazon.in/s?k=casual+pants' },
+                        { name: 'Formal Shoes', url: 'https://www.amazon.in/s?k=formal+shoes' },
+                        { name: 'Accessories', url: 'https://www.amazon.in/s?k=fashion+accessories' }
+                    ]
+                },
+                {
+                    name: 'Myntra',
+                    tagline: 'Fashion at your fingertips',
+                    products: [
+                        { name: 'Trending Tops', url: 'https://www.myntra.com/tops' },
+                        { name: 'Designer Jeans', url: 'https://www.myntra.com/jeans' },
+                        { name: 'Ethnic Wear', url: 'https://www.myntra.com/ethnic-wear' },
+                        { name: 'Footwear', url: 'https://www.myntra.com/footwear' }
+                    ]
+                },
+                {
+                    name: 'Zara',
+                    tagline: 'Contemporary fashion',
+                    products: [
+                        { name: 'New Collection', url: 'https://www.zara.com/in/' },
+                        { name: 'Formal Wear', url: 'https://www.zara.com/in/' },
+                        { name: 'Casual Outfits', url: 'https://www.zara.com/in/' },
+                        { name: 'Premium Bags', url: 'https://www.zara.com/in/' }
+                    ]
+                }
+            ];
+
+            return (
+                <div className="shopping-section">
+                    <div className="shopping-header">
+                        <h2 className="shopping-title">Shop Your Style</h2>
+                        <p style={{ fontSize: '1.1rem', color: 'var(--text-light)' }}>
+                            Curated shopping links from top Indian retailers
+                        </p>
+                    </div>
+
+                    <div className="shopping-grid">
+                        {retailers.map((retailer, idx) => (
+                            <div key={idx} className="shop-card">
+                                <div className="shop-header">
+                                    <div className="shop-logo">{retailer.name}</div>
+                                    <div className="shop-tagline">{retailer.tagline}</div>
+                                </div>
+                                <div className="shop-products">
+                                    {retailer.products.map((product, pIdx) => (
+                                        <div key={pIdx} className="product-item">
+                                            <span className="product-name">{product.name}</span>
+                                            <button 
+                                                className="shop-btn"
+                                                onClick={() => window.open(product.url, '_blank')}
+                                            >
+                                                Shop →
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        
+        function generateMockResults(gender, skinTone) {
+            const colorPalettes = {
+                Fair: {
+                    primary: [
+                        { name: 'Soft Pink', hex: '#FFB6C1' },
+                        { name: 'Light Blue', hex: '#ADD8E6' },
+                        { name: 'Lavender', hex: '#E6E6FA' }
+                    ],
+                    secondary: [
+                        { name: 'Peach', hex: '#FFDAB9' },
+                        { name: 'Mint', hex: '#98FF98' }
+                    ],
+                    accent: [
+                        { name: 'Rose', hex: '#FF6B9D' },
+                        { name: 'Sky Blue', hex: '#87CEEB' }
+                    ]
+                },
+                Medium: {
+                    primary: [
+                        { name: 'Coral', hex: '#FF7F50' },
+                        { name: 'Teal', hex: '#008080' },
+                        { name: 'Olive', hex: '#808000' }
+                    ],
+                    secondary: [
+                        { name: 'Burnt Orange', hex: '#CC5500' },
+                        { name: 'Forest Green', hex: '#228B22' }
+                    ],
+                    accent: [
+                        { name: 'Burgundy', hex: '#800020' },
+                        { name: 'Navy', hex: '#000080' }
+                    ]
+                },
+                Deep: {
+                    primary: [
+                        { name: 'Gold', hex: '#FFD700' },
+                        { name: 'Royal Blue', hex: '#4169E1' },
+                        { name: 'Emerald', hex: '#50C878' }
+                    ],
+                    secondary: [
+                        { name: 'Ruby Red', hex: '#E0115F' },
+                        { name: 'Purple', hex: '#800080' }
+                    ],
+                    accent: [
+                        { name: 'Hot Pink', hex: '#FF69B4' },
+                        { name: 'Turquoise', hex: '#40E0D0' }
+                    ]
+                }
+            };
+
+            const defaultPalette = {
+                primary: [
+                    { name: 'Navy', hex: '#001f3f' },
+                    { name: 'Charcoal', hex: '#2d3436' },
+                    { name: 'Beige', hex: '#f5e6d3' }
+                ],
+                secondary: [
+                    { name: 'Burgundy', hex: '#800020' },
+                    { name: 'Olive', hex: '#808000' }
+                ],
+                accent: [
+                    { name: 'Coral', hex: '#FF6B6B' },
+                    { name: 'Teal', hex: '#4ECDC4' }
+                ]
+            };
+
+            const femaleOutfits = [
+                {
+                    occasion: 'Formal',
+                    top: 'Silk blouse in cream or navy',
+                    bottom: 'High-waisted pencil skirt or tailored trousers',
+                    shoes: 'Pointed-toe pumps in nude or black'
+                },
+                {
+                    occasion: 'Business',
+                    top: 'Structured blazer with fitted blouse',
+                    bottom: 'Wide-leg pants or midi skirt',
+                    shoes: 'Block heel ankle boots'
+                },
+                {
+                    occasion: 'Casual',
+                    top: 'Flowy cotton top or denim jacket',
+                    bottom: 'High-waisted jeans or maxi skirt',
+                    shoes: 'White sneakers or loafers'
+                },
+                {
+                    occasion: 'Party',
+                    top: 'Sequined top or off-shoulder blouse',
+                    bottom: 'Fitted midi dress or leather pants',
+                    shoes: 'Strappy heels in metallic finish'
+                }
+            ];
+
+            const maleOutfits = [
+                {
+                    occasion: 'Formal',
+                    top: 'Crisp white dress shirt with navy blazer',
+                    bottom: 'Tailored dress pants in charcoal',
+                    shoes: 'Oxford shoes in black leather'
+                },
+                {
+                    occasion: 'Business',
+                    top: 'Button-down shirt with vest',
+                    bottom: 'Slim-fit chinos or dress pants',
+                    shoes: 'Derby shoes in brown'
+                },
+                {
+                    occasion: 'Casual',
+                    top: 'Polo shirt or henley tee',
+                    bottom: 'Dark wash jeans or khakis',
+                    shoes: 'Casual sneakers or loafers'
+                },
+                {
+                    occasion: 'Party',
+                    top: 'Printed shirt or fitted turtleneck',
+                    bottom: 'Black jeans or chinos',
+                    shoes: 'Chelsea boots or dress sneakers'
+                }
+            ];
+
+            const femaleHairstyles = [
+                {
+                    name: 'Long Layers with Face-Framing',
+                    description: 'Soft, cascading layers that add movement and dimension while highlighting your features',
+                    maintenance: 'Regular trims every 6-8 weeks, use heat protectant when styling'
+                },
+                {
+                    name: 'Textured Bob',
+                    description: 'Modern, chin-length bob with subtle texturing for a chic, effortless look',
+                    maintenance: 'Monthly trims, lightweight styling products for texture'
+                },
+                {
+                    name: 'Sleek High Ponytail',
+                    description: 'Polished, sophisticated updo perfect for formal occasions',
+                    maintenance: 'Use smoothing serum, secure with quality hair ties'
+                }
+            ];
+
+            const maleHairstyles = [
+                {
+                    name: 'Textured Crop',
+                    description: 'Short sides with textured top, versatile and low-maintenance',
+                    maintenance: 'Trim every 3-4 weeks, use light pomade for styling'
+                },
+                {
+                    name: 'Classic Side Part',
+                    description: 'Timeless professional look with clean lines and polish',
+                    maintenance: 'Regular barber visits, use quality styling cream'
+                },
+                {
+                    name: 'Modern Quiff',
+                    description: 'Contemporary style with volume on top and tapered sides',
+                    maintenance: 'Blow dry for volume, use medium-hold product'
+                }
+            ];
+
+            const femaleAccessories = {
+                jewelry: ['Delicate Gold Necklace', 'Statement Earrings', 'Layered Bracelets', 'Midi Rings'],
+                bags: ['Structured Tote', 'Crossbody Bag', 'Evening Clutch'],
+                watches: ['Rose Gold Watch', 'Leather Strap Watch', 'Bracelet Watch']
+            };
+
+            const maleAccessories = {
+                jewelry: ['Leather Bracelet', 'Signet Ring', 'Simple Chain'],
+                bags: ['Leather Messenger Bag', 'Canvas Backpack', 'Briefcase'],
+                watches: ['Chronograph Watch', 'Minimalist Watch', 'Dive Watch']
+            };
+
+            const otherAccessories = {
+                jewelry: ['Minimalist Necklace', 'Stud Earrings', 'Geometric Ring'],
+                bags: ['Unisex Tote', 'Backpack', 'Sling Bag'],
+                watches: ['Smart Watch', 'Classic Watch', 'Sport Watch']
+            };
+
+            let selectedOutfits, selectedHairstyles, selectedAccessories;
+
+if (gender === 'Female') {
+    selectedOutfits = femaleOutfits;
+    selectedHairstyles = femaleHairstyles;
+    selectedAccessories = femaleAccessories;
+} else if (gender === 'Male') {
+    selectedOutfits = maleOutfits;
+    selectedHairstyles = maleHairstyles;
+    selectedAccessories = maleAccessories;
+} else {
+    selectedOutfits = [...femaleOutfits.slice(0, 2), ...maleOutfits.slice(0, 2)];
+    selectedHairstyles = [...femaleHairstyles.slice(0, 1), ...maleHairstyles.slice(0, 1)];
+    selectedAccessories = otherAccessories;
+}
+
+return {
+    colorPalette: colorPalettes[skinTone] || defaultPalette,
+    outfits: selectedOutfits,
+    hairstyles: selectedHairstyles,
+    accessories: selectedAccessories,
+    explanation: `Based on your ${skinTone} skin tone, ${gender.toLowerCase()} preferences, and body type, we've curated a personalized style guide that enhances your natural features.`
+};
+
+        }
+
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

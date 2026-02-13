@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sense & Style | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Outfit", sans-serif;
+    }
+
+    body {
+  min-height: 100vh;
+  background-image: url("auth-bg.jpeg"); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+    .auth-box {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #1f2933;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #4338ca;
+    }
+
+    .switch {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .switch span {
+      color: #4f46e5;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Login</h2>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password">
+      </div>
+
+      <button class="btn" onclick="login()">Login</button>
+      <p id="loginMsg" style="margin-top:10px; color:red;"></p>
+      <div class="switch">
+        Don’t have an account? <span onclick="showSignup()">Sign Up</span>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="hidden">
+      <h2>Sign Up</h2>
+
+      <div class="input-group">
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name">
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Create a password">
+      </div>
+
+      <button class="btn" onclick="signup()">Create Account</button>
+      <p id="signupMsg" style="margin-top:10px; color:red;"></p>
+
+      <div class="switch">
+        Already have an account? <span onclick="showLogin()">Login</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  function showSignup() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.remove("hidden");
+    document.getElementById("loginMsg").innerText = "";
+  }
+
+  function showLogin() {
+    document.getElementById("signupForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("signupMsg").innerText = "";
+  }
+
+  function signup() {
+    const name = document.querySelector("#signupForm input[type='text']").value;
+    const email = document.querySelector("#signupForm input[type='email']").value;
+    const password = document.querySelector("#signupForm input[type='password']").value;
+
+    const msg = document.getElementById("signupMsg");
+
+    if (!email || !password) {
+      msg.style.color = "red";
+      msg.innerText = "Please fill all fields";
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const exists = users.find(u => u.email === email);
+
+    if (exists) {
+      msg.style.color = "red";
+      msg.innerText = "Account already exists";
+    } else {
+      users.push({ name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      msg.style.color = "green";
+      msg.innerText = "Account created successfully! You can login now.";
+    }
+  }
+
+  function login() {
+    const email = document.querySelector("#loginForm input[type='email']").value;
+    const password = document.querySelector("#loginForm input[type='password']").value;
+
+    const msg = document.getElementById("loginMsg");
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const user = users.find(u => u.email === email);
+
+    if (!user) {
+      msg.style.color = "red";
+      msg.innerText = "Account does not exist";
+    } else if (user.password !== password) {
+      msg.style.color = "red";
+      msg.innerText = "Wrong password";
+    } else {
+  msg.style.color = "green";
+  msg.innerText = "Login successful!";
+
+  // Redirect to next page (upload / skin tone page)
+  setTimeout(() => {
+    window.location.href = "proj.html#upload";
+  }, 800); 
+}
+  }
+</script>
+
+</body>
+</html>
